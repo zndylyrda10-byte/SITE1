@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detective</title>
+<style>
+body{margin:0;background:#000;color:#00ff66;font-family:Courier New,monospace;overflow:hidden}
+#terminal{padding:20px;white-space:pre-line;text-shadow:0 0 8px #00ff66}
+input{background:#000;color:#00ff66;border:1px solid #00ff66;padding:10px;width:220px}
+button{background:#00ff66;color:#000;border:none;padding:10px 14px;font-weight:bold}
+#binary,#final{display:none;position:fixed;inset:0}
+#binary{padding:10px;white-space:pre-wrap;overflow:hidden}
+#final{background:#000;text-align:center;overflow:auto}
+#final img{max-width:95%;max-height:80vh;margin-top:20px;border:1px solid #00ff66}
+#msg{font-size:2rem;margin:20px;color:#00ff66}
+</style>
+</head>
+<body>
+<div id="terminal"></div>
+<div id="binary"></div>
+<div id="final">
+<img src="gorilla.jpg" alt="gorilla">
+<div id="msg">SOME MEMORIES NEVER DIE.</div>
+</div>
+
+<script>
+const text=`> HELLO, DETECTIVE.
+
+> SOME TRUTHS HIDE IN THE DARK.
+
+> I CANNOT BE SEEN.
+> I CANNOT BE HELD.
+> THE GUILTY FEAR ME.
+> THE INNOCENT SEEK ME.
+
+> WHAT AM I?
+`;
+let i=0;
+const term=document.getElementById('terminal');
+
+function type(){
+ if(i<text.length){
+   term.innerHTML+=text[i++];
+   setTimeout(type,30);
+ }else{
+   term.innerHTML+=`<br><br><input id="answer" placeholder="TYPE YOUR ANSWER...">
+   <button onclick="checkAnswer()">SUBMIT</button><div id="status"></div>`;
+ }
+}
+type();
+
+function checkAnswer(){
+ let v=document.getElementById('answer').value.trim().toUpperCase();
+ if(v==="JUSTICE"){
+   document.getElementById('status').innerHTML="<br>ACCESS GRANTED...";
+   setTimeout(showBinary,1200);
+ }else{
+   document.getElementById('status').innerHTML="<br>INCORRECT. TRY AGAIN.";
+ }
+}
+
+function showBinary(){
+ term.style.display='none';
+ let b=document.getElementById('binary');
+ b.style.display='block';
+ let n=0;
+ let inter=setInterval(()=>{
+   let t="";
+   for(let i=0;i<50;i++){
+     for(let j=0;j<70;j++) t += Math.random()>0.5?'1':'0';
+     t+="\n";
+   }
+   b.textContent=t;
+   n++;
+   if(n>20){
+     clearInterval(inter);
+     b.innerHTML="ACCESSING MEMORY...<br><br>WELL DONE.<br><br>THE DOOR IS OPEN.";
+     setTimeout(()=>{
+       b.style.display='none';
+       document.getElementById('final').style.display='block';
+     },2500);
+   }
+ },100);
+}
+</script>
+</body>
+</html>
